@@ -1,4 +1,28 @@
 (() => {
+  const deferredMedia = document.querySelectorAll(
+    ".mr-project video[data-deferred-poster], .mr-project img[data-deferred-src]"
+  );
+
+  function loadNearbyMedia(media) {
+    if (media.dataset.deferredPoster) media.poster = media.dataset.deferredPoster;
+    // A comparison selection may already have supplied a newer still.
+    if (media.dataset.deferredSrc && !media.hasAttribute("src")) media.src = media.dataset.deferredSrc;
+    if (media.hasAttribute("data-nearby-metadata")) media.preload = "metadata";
+  }
+
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(entries => {
+      for (const { target, isIntersecting } of entries) {
+        if (!isIntersecting) continue;
+        loadNearbyMedia(target);
+        observer.unobserve(target);
+      }
+    }, { rootMargin: "200px 0px" });
+    deferredMedia.forEach(media => observer.observe(media));
+  } else {
+    deferredMedia.forEach(loadNearbyMedia);
+  }
+
   /* ========================================================================
      1. Legacy Profile Comparison Support
      ======================================================================== */
@@ -233,6 +257,7 @@
           refresh();
         } else {
           pendingSeek = time;
+          video.preload = "metadata";
           video.load();
         }
       });
@@ -384,21 +409,22 @@
       .filter(Boolean);
 
     let ticking = false;
+    let activeItem = null;
     function updateScrollUI() {
       ticking = false;
       const doc = document.documentElement;
+      const scrollY = window.scrollY;
       const maxScroll = Math.max(1, doc.scrollHeight - window.innerHeight);
-      const progress = Math.max(0, Math.min(100, (window.scrollY / maxScroll) * 100));
-      masthead.style.setProperty("--scroll-progress", `${progress.toFixed(1)}%`);
-
-      const triggerY = window.scrollY + 150;
-      let activeItem = null;
+      const progress = Math.max(0, Math.min(1, scrollY / maxScroll));
+      let nextItem = null;
       for (const item of sections) {
-        const top = item.section.getBoundingClientRect().top + window.scrollY;
-        if (triggerY >= top) activeItem = item;
+        if (item.section.getBoundingClientRect().top <= 150) nextItem = item;
       }
-      for (const item of sections) {
-        item.link.dataset.active = String(item === activeItem);
+      masthead.style.setProperty("--scroll-progress", progress.toFixed(3));
+      if (nextItem !== activeItem) {
+        if (activeItem) delete activeItem.link.dataset.active;
+        if (nextItem) nextItem.link.dataset.active = "true";
+        activeItem = nextItem;
       }
     }
 

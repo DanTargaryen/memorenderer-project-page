@@ -156,9 +156,11 @@ body:has(.mr-project) #nb :is(.cell, .rendered) {
   left: 0;
   bottom: -1px;
   height: 2px;
-  width: var(--scroll-progress, 0%);
+  width: 100%;
+  transform: scaleX(var(--scroll-progress, 0));
+  transform-origin: left;
   background: linear-gradient(90deg, var(--accent), #2ea98e);
-  transition: width 0.08s linear;
+  transition: transform 0.08s linear;
   pointer-events: none;
 }
 
@@ -345,12 +347,12 @@ body:has(.mr-project) #nb :is(.cell, .rendered) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  align-items: center;
+  align-items: baseline;
   gap: 6px 18px;
   color: var(--ink);
   font-size: clamp(14.5px, 1.35vw, 16px);
   font-weight: 620;
-  line-height: 1.55;
+  line-height: 1.6;
 }
 
 :is(#nb, body) .mr-project .hero-authors a {
@@ -416,38 +418,65 @@ body:has(.mr-project) #nb :is(.cell, .rendered) {
 }
 
 :is(#nb, body) .mr-project .hero-author-note {
-  color: var(--muted-light);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.4;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: baseline;
+  gap: 3px 14px;
+  margin-top: 1px;
+  color: var(--muted);
+  font-size: 12.5px;
+  font-weight: 520;
+  line-height: 1.45;
+}
+
+.mr-project .hero-author-note > span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+.mr-project .hero-author-note span + span::before {
+  content: "·";
+  margin-right: 14px;
+  color: rgba(17, 36, 31, 0.28);
 }
 
 .mr-project .hero-authors > span {
-  display: inline-flex;
-  align-items: baseline;
+  display: inline-block;
   max-width: 100%;
   white-space: nowrap;
 }
 
 .mr-project .hero-affiliations > span {
-  display: inline-flex;
-  align-items: baseline;
+  display: inline-block;
   max-width: 100%;
 }
 
 .mr-project .hero-credits sup {
-  font-family: var(--mono);
-  font-size: 0.70em;
-  font-weight: 700;
+  font-family: var(--sans);
+  font-variant-numeric: tabular-nums;
+  font-size: 0.72em;
+  font-weight: 720;
+  letter-spacing: 0.01em;
   color: var(--accent);
   line-height: 0;
   vertical-align: super;
   margin-left: 1.5px;
 }
 
+.mr-project .hero-authors sup [title] {
+  cursor: help;
+}
+
 .mr-project .hero-affiliations sup {
   margin-left: 0;
-  margin-right: 3px;
+  margin-right: 2.5px;
+}
+
+.mr-project .hero-author-note sup {
+  font-size: 0.82em;
+  margin-left: 0;
+  margin-right: 2px;
 }
 
 /* Academic Paper & Resource Action Bar */

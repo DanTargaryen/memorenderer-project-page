@@ -5,6 +5,8 @@
     "world-space coordinates": "World coords",
     "surface normals": "Normals",
   };
+  const mastheadHeight = document.querySelector(".mr-project .masthead")?.offsetHeight ?? 0;
+  const galleryViewport = `-${mastheadHeight}px 0px 0px`;
 
   function parseCardMeta(label) {
     if (!label) return null;
@@ -59,6 +61,7 @@
     const isBenchmark = gallery.classList.contains("bench-gallery");
     const visible = new Set();
     let paused = false;
+    let inViewport = false;
     let elapsedBeforeResume = 0;
     let resumedAt = null;
 
@@ -71,7 +74,7 @@
     });
 
     function active() {
-      return !paused && !reducedMotion.matches && !document.hidden;
+      return inViewport && !paused && !reducedMotion.matches && !document.hidden;
     }
 
     function elapsed(now) {
@@ -138,8 +141,15 @@
           syncVideo(target);
         }
       },
-      { threshold: [0.08] }
+      { rootMargin: galleryViewport, threshold: 0.08 }
     );
+
+    const galleryVisibilityThreshold = 0.1;
+    const galleryObserver = new IntersectionObserver(([entry]) => {
+      inViewport = entry.intersectionRatio >= galleryVisibilityThreshold;
+      syncGallery();
+    }, { rootMargin: galleryViewport, threshold: galleryVisibilityThreshold });
+    galleryObserver.observe(gallery);
 
     videos.forEach(video => {
       video.addEventListener("loadedmetadata", () => syncVideo(video));
