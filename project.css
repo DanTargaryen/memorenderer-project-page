@@ -199,6 +199,12 @@ body:has(.mr-project) #nb :is(.cell, .rendered) {
   height: 15px;
 }
 
+.mr-project .masthead-right {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
 .mr-project .masthead nav {
   display: flex;
   align-items: center;
@@ -215,7 +221,7 @@ body:has(.mr-project) #nb :is(.cell, .rendered) {
   letter-spacing: -0.01em;
   color: var(--ink-soft);
   text-decoration: none;
-  padding: 6px 14px;
+  padding: 6px 13px;
   border-radius: 999px;
   transition: color 0.16s ease, background 0.16s ease, box-shadow 0.16s ease;
   white-space: nowrap;
@@ -230,6 +236,44 @@ body:has(.mr-project) #nb :is(.cell, .rendered) {
   color: var(--accent);
   background: var(--surface);
   box-shadow: 0 1px 3px rgba(12, 25, 21, 0.09);
+}
+
+:is(#nb, body) .mr-project .masthead-arxiv {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  background: #14221f;
+  color: #f6f4ef;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  white-space: nowrap;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 2px 6px rgba(12, 25, 21, 0.14);
+  transition: background 0.16s ease, transform 0.14s ease, box-shadow 0.16s ease;
+}
+
+:is(#nb, body) .mr-project .masthead-arxiv::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #e26d5a;
+}
+
+:is(#nb, body) .mr-project .masthead-arxiv svg {
+  width: 12px;
+  height: 12px;
+  opacity: 0.78;
+}
+
+:is(#nb, body) .mr-project .masthead-arxiv:hover {
+  background: var(--accent);
+  color: #ffffff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 12px rgba(22, 104, 88, 0.25);
 }
 
 /* ==========================================================================
@@ -292,45 +336,238 @@ body:has(.mr-project) #nb :is(.cell, .rendered) {
 
 .mr-project .hero-credits {
   display: grid;
-  gap: 4px;
-  max-width: 46rem;
-  margin: 16px auto 14px;
+  gap: 5px;
+  max-width: 50rem;
+  margin: 16px auto 0;
 }
 
-.mr-project .hero-authors {
-  color: var(--ink-soft);
-  font-size: clamp(14px, 1.4vw, 16px);
-  font-weight: 600;
-  line-height: 1.65;
-  text-wrap: balance;
+:is(#nb, body) .mr-project .hero-authors {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px 18px;
+  color: var(--ink);
+  font-size: clamp(14.5px, 1.35vw, 16px);
+  font-weight: 620;
+  line-height: 1.55;
 }
 
-.mr-project .hero-affiliations,
-.mr-project .hero-author-note {
+:is(#nb, body) .mr-project .hero-authors a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgba(22, 104, 88, 0.34);
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 3.5px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
+}
+
+:is(#nb, body) .mr-project .hero-authors a:hover {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.mr-project .hero-authors .role-badge,
+.mr-project .hero-authors small {
+  display: inline-flex;
+  align-items: center;
+  gap: 4.5px;
+  margin-left: 6px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #e8f4f0 0%, #dcece6 100%);
+  border: 1px solid rgba(22, 104, 88, 0.24);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.7), 0 1px 2px rgba(12, 36, 30, 0.06);
+  color: var(--accent-hover);
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 750;
+  letter-spacing: 0.02em;
+  line-height: 1.35;
+  white-space: nowrap;
+  transform: translateY(-1.5px);
+}
+
+.mr-project .hero-authors .role-badge::before {
+  content: "";
+  width: 4.5px;
+  height: 4.5px;
+  border-radius: 50%;
+  background: var(--accent);
+  flex-shrink: 0;
+}
+
+:is(#nb, body) .mr-project .hero-affiliations {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 3px 12px;
+  margin-top: 2px;
   color: var(--muted);
   font-size: 13px;
-  line-height: 1.55;
-  text-wrap: balance;
+  line-height: 1.5;
 }
 
-.mr-project .hero-authors span,
-.mr-project .hero-affiliations span {
-  display: inline-block;
+.mr-project .hero-affiliations span + span::before {
+  content: "·";
+  margin-right: 12px;
+  color: rgba(17, 36, 31, 0.28);
+}
+
+:is(#nb, body) .mr-project .hero-author-note {
+  color: var(--muted-light);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+.mr-project .hero-authors > span {
+  display: inline-flex;
+  align-items: baseline;
   max-width: 100%;
-  margin-inline: 5px;
+  white-space: nowrap;
+}
+
+.mr-project .hero-affiliations > span {
+  display: inline-flex;
+  align-items: baseline;
+  max-width: 100%;
 }
 
 .mr-project .hero-credits sup {
-  font-size: 0.72em;
+  font-family: var(--mono);
+  font-size: 0.70em;
+  font-weight: 700;
+  color: var(--accent);
   line-height: 0;
   vertical-align: super;
+  margin-left: 1.5px;
+}
+
+.mr-project .hero-affiliations sup {
+  margin-left: 0;
+  margin-right: 3px;
+}
+
+/* Academic Paper & Resource Action Bar */
+.mr-project .hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+:is(#nb, body) .mr-project .hero-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background 0.16s ease, border-color 0.16s ease, color 0.16s ease;
+}
+
+:is(#nb, body) .mr-project .hero-btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+}
+
+:is(#nb, body) .mr-project .hero-btn.arxiv {
+  padding: 7px 14px 7px 15px;
+  background: linear-gradient(180deg, #182724 0%, #0f1917 100%);
+  color: #f7f5f0;
+  border: 1px solid rgba(17, 36, 31, 0.85);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.15), 0 8px 20px -6px rgba(12, 25, 21, 0.30);
+}
+
+.mr-project .hero-btn.arxiv .arxiv-badge-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #e26d5a;
+  box-shadow: 0 0 0 3px rgba(226, 109, 90, 0.20);
+  flex-shrink: 0;
+}
+
+.mr-project .hero-btn.arxiv .arxiv-id {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.11);
+  color: var(--warm);
+  font-variant-numeric: tabular-nums;
+}
+
+.mr-project .hero-btn.arxiv .ext-arrow {
+  width: 12px;
+  height: 12px;
+  opacity: 0.72;
+}
+
+:is(#nb, body) .mr-project .hero-btn.arxiv:hover {
+  background: linear-gradient(180deg, #1d5c4e 0%, #134237 100%);
+  border-color: #166858;
+  color: #ffffff;
+  transform: translateY(-1.5px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 24px -6px rgba(22, 104, 88, 0.34);
+}
+
+:is(#nb, body) .mr-project .hero-btn.secondary {
+  background: var(--surface);
+  color: var(--ink-soft);
+  border: 1px solid var(--line-strong);
+  box-shadow: 0 1px 3px rgba(12, 25, 21, 0.05);
+}
+
+:is(#nb, body) .mr-project .hero-btn.secondary svg {
+  color: var(--accent);
+}
+
+:is(#nb, body) .mr-project .hero-btn.hf .hf-dot {
+  display: inline-grid;
+  place-items: center;
+  width: 17px;
+  height: 17px;
+  border-radius: 50%;
+  background: #ffd21e;
+  color: #1c1912;
+  font-size: 10.5px;
+  font-weight: 800;
+  line-height: 1;
+  box-shadow: inset 0 -1px 0 rgba(0, 0, 0, 0.12);
+}
+
+:is(#nb, body) .mr-project .hero-btn.secondary:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+  background: #fbfdfc;
+  transform: translateY(-1.5px);
+  box-shadow: 0 6px 16px -6px rgba(22, 104, 88, 0.18);
+}
+
+/* Technical Summary & Non-Competing Spec Badges */
+.mr-project .hero-summary {
+  max-width: 46rem;
+  margin: 18px auto 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
 }
 
 :is(#nb, body) .mr-project .intro {
   color: var(--muted);
-  margin: 10px auto 0;
-  font-size: clamp(15px, 1.25vw, 16.5px);
-  line-height: 1.58;
+  margin: 0 auto;
+  font-size: clamp(14.5px, 1.2vw, 16px);
+  line-height: 1.56;
   max-width: 60ch;
 }
 
@@ -343,27 +580,27 @@ body:has(.mr-project) #nb :is(.cell, .rendered) {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 8px;
-  margin-top: 16px;
+  gap: 6px 8px;
+  margin-top: 12px;
 }
 
-.mr-project .hero-pill {
+:is(#nb, body) .mr-project .hero-pill {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 5px 12px;
-  border-radius: 999px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  box-shadow: 0 1px 2px rgba(12, 25, 21, 0.03);
+  padding: 4px 10px;
+  border-radius: 7px;
+  background: rgba(22, 104, 88, 0.06);
+  border: 1px solid rgba(22, 104, 88, 0.13);
   color: var(--ink-soft);
-  font-size: 12.5px;
+  font-size: 12px;
   font-weight: 600;
+  text-decoration: none;
 }
 
 .mr-project .hero-pill b {
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 11.5px;
   font-weight: 700;
   color: var(--accent);
 }
@@ -2050,6 +2287,114 @@ body:has(.mr-project) #nb :is(.cell, .rendered) {
 }
 
 /* ==========================================================================
+   Citation / BibTeX Section (#citation)
+   ========================================================================== */
+.mr-project .citation-section {
+  padding-block: clamp(44px, 5.5vw, 72px);
+  border-top: 1px solid var(--line);
+  background: var(--paper);
+  scroll-margin-top: 84px;
+}
+
+.mr-project .citation-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius-lg);
+  padding: clamp(18px, 2.5vw, 28px);
+  box-shadow: var(--shadow-md);
+}
+
+.mr-project .citation-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+
+:is(#nb, body) .mr-project .citation-head h2 {
+  font-size: clamp(22px, 2.4vw, 28px);
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.mr-project .citation-actions {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+:is(#nb, body) .mr-project .citation-arxiv-link {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  font-weight: 600;
+  color: var(--muted);
+  text-decoration: none;
+  padding: 7px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  background: var(--surface-alt);
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+:is(#nb, body) .mr-project .citation-arxiv-link:hover {
+  color: var(--accent);
+  border-color: var(--accent);
+}
+
+:is(#nb, body) .mr-project .copy-bibtex-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 7px 14px;
+  border-radius: 8px;
+  border: 1px solid var(--accent);
+  background: var(--accent);
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 680;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+}
+
+:is(#nb, body) .mr-project .copy-bibtex-btn svg {
+  width: 14px;
+  height: 14px;
+}
+
+:is(#nb, body) .mr-project .copy-bibtex-btn:hover {
+  background: var(--accent-hover);
+  border-color: var(--accent-hover);
+}
+
+:is(#nb, body) .mr-project .copy-bibtex-btn[data-copied="true"] {
+  background: #145a4b;
+}
+
+:is(#nb, body) .mr-project pre.bibtex-block {
+  margin: 0;
+  padding: 16px 18px;
+  border-radius: 12px;
+  background: #101917;
+  color: #dce7e3;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  font-family: var(--mono);
+  font-size: 12.5px;
+  line-height: 1.65;
+  overflow-x: auto;
+}
+
+:is(#nb, body) .mr-project pre.bibtex-block code {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background: none;
+  padding: 0;
+}
+
+/* ==========================================================================
    Footer (cleanly isolated from notebook.css footer rules)
    ========================================================================== */
 :is(#nb, body) .mr-project footer.page-footer {
@@ -2308,6 +2653,12 @@ body:has(.mr-project) #nb :is(.cell, .rendered) {
     justify-content: space-between;
     gap: 8px;
     padding: 10px 0;
+  }
+  .mr-project .masthead-right {
+    display: contents;
+  }
+  .mr-project .masthead-arxiv {
+    order: 2;
   }
   .mr-project .header-inner nav {
     order: 3;

@@ -753,4 +753,43 @@
     }
     syncFilmUI();
   }
+
+  /* ========================================================================
+     8. One-Click BibTeX Copy Button (#citation)
+     ======================================================================== */
+  const copyBibBtn = document.querySelector(".mr-project [data-copy-bibtex]");
+  const bibCode = document.getElementById("mr-bibtex");
+  if (copyBibBtn && bibCode && !copyBibBtn.dataset.mrCopyReady) {
+    copyBibBtn.dataset.mrCopyReady = "1";
+    const labelEl = copyBibBtn.querySelector("span");
+    const defaultText = labelEl ? labelEl.textContent : "Copy BibTeX";
+    let timer = null;
+
+    copyBibBtn.addEventListener("click", async () => {
+      const text = bibCode.textContent.trim();
+      try {
+        if (navigator.clipboard?.writeText) {
+          await navigator.clipboard.writeText(text);
+        } else {
+          const ta = document.createElement("textarea");
+          ta.value = text;
+          ta.style.position = "fixed";
+          ta.style.opacity = "0";
+          document.body.append(ta);
+          ta.select();
+          document.execCommand("copy");
+          ta.remove();
+        }
+        copyBibBtn.dataset.copied = "true";
+        if (labelEl) labelEl.textContent = "Copied ✓";
+        clearTimeout(timer);
+        timer = setTimeout(() => {
+          delete copyBibBtn.dataset.copied;
+          if (labelEl) labelEl.textContent = defaultText;
+        }, 2000);
+      } catch (err) {
+        console.error("BibTeX copy failed:", err);
+      }
+    });
+  }
 })();
